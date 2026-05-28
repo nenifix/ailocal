@@ -1,0 +1,5 @@
+{"event": "message", "timestamp": "2026-05-26T08:15:52.898222+00:00", "session_id": "test-001", "role": "user", "model": "llama3.2", "tokens_in": 150, "tokens_out": null, "duration_ms": null}
+{"event": "message", "timestamp": "2026-05-26T08:15:52.948799+00:00", "session_id": "test-001", "role": "assistant", "model": "llama3.2", "tokens_in": 150, "tokens_out": 300, "duration_ms": 1200}
+{"event": "tool_call", "timestamp": "2026-05-26T08:15:53.004779+00:00", "session_id": "test-001", "tool": "terminal", "duration_ms": 500, "success": true, "error": null}
+{"event": "tool_call", "timestamp": "2026-05-26T08:15:53.032636+00:00", "session_id": "test-001", "tool": "read_file", "duration_ms": 50, "success": true, "error": null}
+{"event": "llm_request", "timestamp": "2026-05-26T08:15:53.061384+00:00", "session_id": "test-001", "provider": "custom", "model": "llama3.2", "duration_ms": 1200, "success": true, "error": null}

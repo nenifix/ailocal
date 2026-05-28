@@ -1,0 +1,2 @@
+{"event": "session_start", "timestamp": "2026-05-26T08:15:52.893573+00:00", "session_id": "test-001", "platform": "telegram", "chat_id": "12345", "user_id": null}
+{"event": "session_end", "timestamp": "2026-05-26T08:15:53.092871+00:00", "session_id": "test-001", "message_count": 2, "tool_call_count": 2, "error_count": 0}

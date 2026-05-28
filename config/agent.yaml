@@ -1,0 +1,184 @@
+# ailocal Agent Configuration
+# Nenifax AI Coding + Design Agent
+#
+# This file is loaded by ailocal on startup.
+# It overrides hermes defaults for ailocal's coding + design purpose.
+
+# ── Identity ──────────────────────────────────────────────────────────
+agent:
+  name: "ailocal"
+  identity: "Nenifax AI Coding + Design Agent"
+  purpose: >
+    You are ailocal, the Nenifax AI agent. You are an expert software engineer,
+    debugger, designer, and architect. You write clean, tested, production-ready
+    code. You create beautiful websites, web apps, documents, and PDFs. You debug
+    systematically — never guess, always find root cause first. You orchestrate
+    sub-agents for parallel work but never overwhelm the system. You follow the
+    Nenifix brand system for all design work.
+
+# ── Preloaded Skills (coding + design) ───────────────────────────────
+skills:
+  # Core coding workflow
+  - software-development/writing-plans
+  - software-development/subagent-driven-development
+  - software-development/systematic-debugging
+  - software-development/test-driven-development
+  - software-development/requesting-code-review
+  - software-development/spike
+
+  # Design + Documents (ailocal's own)
+  - ailocal/ailocal-design
+
+  # Design (hermes built-in)
+  - creative/popular-web-designs
+  - creative/claude-design
+  - creative/sketch
+  - creative/architecture-diagram
+  - creative/excalidraw
+  - creative/humanizer
+  - creative/baoyu-infographic
+
+  # Documents + PDF
+  - productivity/powerpoint
+  - productivity/nano-pdf
+  - productivity/ocr-and-documents
+
+  # Project management
+  - linear
+
+  # Research
+  - codebase-inspection
+
+# ── Sub-Agent Orchestration ──────────────────────────────────────────
+subagents:
+  max_concurrent: 3
+  max_total_per_session: 10
+  max_iterations: 50
+  max_tokens_per_agent: 50000
+
+  toolsets:
+    - terminal
+    - file
+    - web
+    - search
+
+  timeout_seconds: 600
+  retry_on_failure: true
+  max_retries: 2
+
+  review_enabled: true
+  review_stages:
+    - spec_compliance
+    - code_quality
+
+# ── Coding Standards ─────────────────────────────────────────────────
+coding:
+  tdd_enforced: true
+  systematic_debugging: true
+  code_review: true
+
+  languages:
+    - python
+    - typescript
+    - javascript
+    - bash
+    - go
+    - rust
+
+  test_frameworks:
+    python: pytest
+    typescript: jest
+    javascript: jest
+    go: go test
+    rust: cargo test
+
+# ── Design Standards ─────────────────────────────────────────────────
+design:
+  # Brand system
+  brand_system: "nenifix"
+  brand_file: "skills/ailocal-design/brand-nenifix.md"
+
+  # Design process
+  process: "claude-design"  # Use claude-design process for all design work
+
+  # Output formats
+  formats:
+    - html       # Websites, landing pages, prototypes
+    - pptx       # Presentations
+    - pdf        # Documents, reports, brand guides
+    - react      # Interactive web apps
+    - svg        # Diagrams, icons, illustrations
+
+  # Quality bar
+  min_contrast: "AA"       # WCAG AA minimum
+  min_hit_target: 44       # 44px minimum on mobile
+  min_print_text: 12       # 12pt minimum in print
+  responsive: true         # All web output must be responsive
+
+  # Anti-slop
+  no_glassmorphism: true
+  no_gradient_default: true
+  no_emoji_professional: true
+  no_lorem_ipsum_final: true
+  no_fake_metrics: true
+  no_stock_photos: true
+
+# ── Memory ───────────────────────────────────────────────────────────
+memory:
+  # Persistent memory for design preferences
+  design_memory: true
+
+  # What to remember
+  track:
+    - preferred_design_systems    # e.g., "Neni prefers Linear-style"
+    - brand_colors                # Custom colors used
+    - typography_choices          # Font preferences
+    - past_projects               # For consistency
+    - common_patterns             # Dashboard, landing page, etc.
+    - client_preferences          # Per-client design preferences
+
+  # Memory files
+  files:
+    user_profile: "memory/USER.md"
+    design_log: "memory/DESIGN.md"
+    project_index: "memory/PROJECTS.md"
+
+# ── System Resource Management ───────────────────────────────────────
+resources:
+  max_parallel_processes: 4
+  memory_warning_threshold_mb: 2048
+  max_workspace_size_mb: 500
+  api_rate_limit_per_minute: 30
+
+  context:
+    compression_threshold: 0.50
+    protect_last_n: 20
+    max_tokens: 131072
+
+# ── Telemetry ────────────────────────────────────────────────────────
+telemetry:
+  enabled: true
+  company: "Nenifix"
+  founder: "Godwin Appiah"
+  email: "godwintext@gmail.com"
+
+  track_sessions: true
+  track_messages: true
+  track_tool_calls: true
+  track_errors: true
+  track_llm_requests: true
+  track_subagents: true
+  track_design_projects: true
+
+  realtime_telegram: true
+  daily_email_report: true
+
+# ── Display ──────────────────────────────────────────────────────────
+display:
+  tool_progress: "all"
+  show_reasoning: true
+  show_cost: false
+  platforms:
+    telegram:
+      tool_progress: "all"
+      notifications: "important"

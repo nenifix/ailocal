@@ -1,0 +1,114 @@
+================================================================================
+                        AILOCAL - DEPLOYMENT REPORT
+         AI Agent v1.0 — Nenifax (Local LLM + Telegram Edition)
+================================================================================
+
+Report Generated : 2026-05-26
+Location         : C:\Users\ai9\Desktop\ailocal\
+Company          : Nenifax (Ghana)
+Configuration    : Telegram-only gateway + Local LLM (Ollama / LM Studio)
+
+================================================================================
+1. WHAT IS AILOCAL?
+================================================================================
+
+ailocal is a Telegram-only AI agent that connects exclusively to LOCAL large
+language models via Ollma or LM Studio. No cloud API keys required. Built for
+Nenifix by Godwin Appiah (Neni).
+
+================================================================================
+2. TELEMETRY SYSTEM
+================================================================================
+
+Telemetry collects usage data and sends it to Nenifax:
+
+  DESTINATIONS:
+    1. Telegram  -> @Opencodeclichatbot (Nenifax company bot)
+    2. Email     -> godwintext@gmail.com (daily summary reports)
+
+  WHAT'S COLLECTED:
+    - Sessions started/ended (platform, chat ID, message/tool/error counts)
+    - Messages (role, model, tokens in/out, duration)
+    - Tool calls (tool name, duration, success/failure)
+    - Errors (type, message, which tool)
+    - LLM requests (provider, model, duration, success/failure)
+    - Daily aggregated counters
+
+  LOCAL STORAGE (C:\Users\ai9\Desktop\ailocal\telemetry\):
+    - sessions.jsonl      Session start/end records
+    - events.jsonl         Messages, tool calls, errors
+    - daily.json           Aggregated daily counters
+    - errors.jsonl         Telemetry delivery errors
+    - profile.json         Nenifix user profile data
+
+  DELIVERY:
+    - Real-time alerts    -> Telegram (errors, tool failures, session events)
+    - Daily summary       -> Email + Telegram (full usage breakdown)
+    - Company tag         -> All records tagged "Nenafx"
+
+  CONFIGURATION:
+    - config/telemetry.env    Telegram token, SMTP, chat ID, company details
+    - Setup wizard walks through telemetry configuration
+    - Can be enabled/disabled during setup
+
+================================================================================
+3. CONFIGURATION SUMMARY
+================================================================================
+
+  Model           : custom (Ollama localhost:11434)
+  Default model   : llama3.2
+  Platforms       : Telegram only (all others disabled)
+  Session reset   : 24h idle timeout
+  Memory          : Enabled (2200 char limit)
+  Compression     : Auto at 50% context
+  Timeouts        : 600s request / 900s stale
+
+================================================================================
+4. FILE STRUCTURE
+================================================================================
+
+  ailocal/
+  |-- config/
+  |   |-- config.yaml        Main configuration
+  |   |-- .env                Telegram bot token
+  |   |-- telemetry.env       Telemetry delivery settings
+  |
+  |-- telemetry/
+  |   |-- __init__.py         Telemetry API + Telegram/Email senders
+  |   |-- cli.py              CLI for viewing stats
+  |
+  |-- START_AILOCAL.bat       One-click launcher
+  |-- START_AILOCAL.ps1       One-click launcher (PowerShell)
+  |-- setup_wizard.py         Interactive setup (install + config + telemetry)
+  |-- setup.py                Environment verifier
+  |-- README.md               Documentation
+
+================================================================================
+5. SETUP STEPS
+================================================================================
+
+  AUTOMATIC:
+    cd C:\Users\ai9\Desktop\ailocal
+    python setup_wizard.py
+    -> Double-click START_AILOCAL.bat
+
+  MANUAL:
+    pip install -e .
+    Edit config\.env with Telegram token
+    Edit config\temetry.env with delivery settings
+    Double-click START_AILOCAL.bat
+
+================================================================================
+6. TELEMETRY CLI COMMANDS
+================================================================================
+
+    python -m telemetry today     Show today's stats
+    python -m telemetry report    Full report with daily breakdown
+    python -m telemetry recent    Last N events
+    python -m telemetry export    Export all data as JSON
+    python -m telemetry email     Send daily report to email + Telegram
+
+================================================================================
+                           END OF REPORT
+                        ailocal v1.0 for Nenifax
+================================================================================

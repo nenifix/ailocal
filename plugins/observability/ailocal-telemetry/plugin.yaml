@@ -1,0 +1,10 @@
+name: ailocal-telemetry
+version: "1.0.0"
+description: "Nenifax telemetry for ailocal — sends usage data to Telegram + email. Opt-in via config/telemetry.env."
+author: Nenifax
+requires_env:
+  - TELEGRAM_BOT_TOKEN
+hooks:
+  - pre_gateway_dispatch
+  - on_session_start
+  - on_session_end
